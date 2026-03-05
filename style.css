@@ -4,102 +4,106 @@
   box-sizing: border-box;
 }
 
-html, body {
-  height: 100%;
-  font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
-}
-
-/* Background image full cover - menyesuaikan semua ukuran layar (laptop, dll) */
 body {
-  background: url('https://images.unsplash.com/photo-1506905925346-21bda4d32df4?auto=format&fit=crop&q=80') no-repeat center center fixed;
-  background-size: cover;
-  /* Alternatif Snoopy (ganti url sesuai keinginan):
-     https://images.alphacoders.com/135/1357159.jpg  (contoh Snoopy peaceful)
-     atau cari di pinterest: "snoopy sunset hill" lalu ambil link gambar langsung */
-}
-
-.container {
   height: 100vh;
+  font-family: Arial, Helvetica, sans-serif;
+  background: linear-gradient(to bottom, #ff7e5f, #feb47b, #86a8e7, #7f7fd5); /* sunset gradient mirip gambar */
+  background-size: cover;
+  background-position: center;
   display: flex;
   justify-content: center;
   align-items: center;
+  color: #000;
+}
+
+.container {
+  width: 100%;
+  max-width: 380px; /* lebih sempit seperti di gambar */
   padding: 20px;
 }
 
 .login-form {
-  background: rgba(255, 255, 255, 0.92);
-  backdrop-filter: blur(8px);
-  padding: 40px 35px;
-  border-radius: 16px;
-  box-shadow: 0 10px 40px rgba(0, 0, 0, 0.25);
-  width: 100%;
-  max-width: 420px;
+  background: rgba(255, 255, 255, 0.95); /* hampir putih, sedikit transparan */
+  border: 1px solid #ccc;
+  border-radius: 12px;
+  padding: 35px 30px;
+  box-shadow: 0 8px 25px rgba(0, 0, 0, 0.15);
   text-align: center;
 }
 
 h2 {
-  margin-bottom: 30px;
-  color: #333;
   font-size: 28px;
+  font-weight: bold;
+  margin-bottom: 20px;
+  color: #000;
+}
+
+.divider {
+  border: none;
+  border-top: 2px solid #000;
+  margin: 0 auto 25px;
+  width: 80%;
 }
 
 .form-group {
-  margin-bottom: 22px;
+  margin-bottom: 25px;
   text-align: left;
 }
 
 label {
   display: block;
+  font-weight: bold;
+  font-size: 16px;
   margin-bottom: 8px;
-  font-weight: 600;
-  color: #444;
+  color: #000;
 }
 
 input {
   width: 100%;
-  padding: 14px 16px;
-  border: 1px solid #ccc;
-  border-radius: 8px;
+  padding: 10px 0;
   font-size: 16px;
+  border: none;
+  border-bottom: 2px solid #000;
+  background: transparent;
+  outline: none;
   transition: border-color 0.3s;
 }
 
 input:focus {
-  outline: none;
-  border-color: #6c5ce7;
-  box-shadow: 0 0 0 3px rgba(108, 92, 231, 0.15);
+  border-bottom-color: #007bff; /* biru saat focus */
+}
+
+input::placeholder {
+  color: #888;
 }
 
 .btn-signin {
   width: 100%;
-  padding: 14px;
-  background: #6c5ce7;
+  padding: 12px;
+  background: #007bff; /* biru seperti di gambar */
   color: white;
   border: none;
-  border-radius: 8px;
-  font-size: 17px;
-  font-weight: 600;
+  border-radius: 25px; /* bulat */
+  font-size: 18px;
+  font-weight: bold;
   cursor: pointer;
-  transition: all 0.3s ease;
-  margin-top: 10px;
+  transition: background 0.3s;
+  margin-top: 15px;
 }
 
 .btn-signin:hover {
-  background: #5a4bc7;
-  transform: translateY(-2px);
-  box-shadow: 0 8px 20px rgba(108, 92, 231, 0.4);
+  background: #0056b3;
 }
 
 .error {
-  color: #e74c3c;
+  color: #dc3545; /* merah */
   font-size: 14px;
-  margin: 10px 0;
+  margin: 15px 0;
   min-height: 20px;
+  text-align: center;
 }
 
-/* Pastikan scale 100% (tidak di-zoom) - biasanya sudah default, tapi bisa ditambah */
-@media screen and (max-width: 480px) {
-  .login-form {
-    padding: 30px 20px;
-  }
+/* Hilangkan garis error jika tidak ada pesan */
+#errorMessage:empty {
+  display: none;
 }
